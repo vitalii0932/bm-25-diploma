@@ -1,0 +1,40 @@
+spring:
+  datasource:
+    url: ${JDBC_DATABASE_URL:jdbc:postgresql://localhost:5433/searchdb}
+    username: ${JDBC_DATABASE_USERNAME:postgres}
+    password: ${JDBC_DATABASE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 10
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        temp:
+          use_jdbc_metadata_defaults: false
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379}
+  cache:
+    type: redis
+
+bm25:
+  k1: 1.5
+  b: 0.75
+
+parser:
+  max-pages: 100
+  max-depth: 2
+  request-timeout-ms: 10000
+
+server:
+  port: ${PORT:8080}
+
+logging:
+  level:
+    com.searchengine: INFO
+    org.hibernate.SQL: WARN
